@@ -53,7 +53,7 @@ public with sharing class LeadAssignmentFollowUpController {
         if (!Task.SObjectType.getDescribe().isCreateable()) {
             throw new AuraHandledException('Insufficient permissions to create Tasks.');
         }
-        if (!Task.WhatId.getDescribe().isCreateable()
+        if (!Task.WhoId.getDescribe().isCreateable()
             || !Task.Subject.getDescribe().isCreateable()
             || !Task.ActivityDate.getDescribe().isCreateable()
             || !Task.Status.getDescribe().isCreateable()
@@ -82,7 +82,7 @@ public with sharing class LeadAssignmentFollowUpController {
         List<Task> tasksToInsert = new List<Task>();
         for (Lead l : leads) {
             tasksToInsert.add(new Task(
-                WhatId = l.Id,
+                WhoId = l.Id,
                 Subject = subject,
                 ActivityDate = activityDate,
                 Status = 'Not Started',
